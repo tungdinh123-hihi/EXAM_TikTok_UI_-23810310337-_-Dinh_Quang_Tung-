@@ -1,28 +1,58 @@
-import React, { useState } from "react";
-import { View, StyleSheet } from "react-native";
-import ColorButton from "./components/colo";
+import React from 'react';
+import { SafeAreaView, View, Text, StyleSheet } from 'react-native';
 
 export default function App() {
-  const [bgColor, setBgColor] = useState("green");
-
   return (
-    <View style={[styles.container, { backgroundColor: bgColor }]}>
-      <ColorButton title="GREEN" color="green" onPress={() => setBgColor("green")} />
-      <ColorButton title="BLUE" color="blue" onPress={() => setBgColor("blue")} />
-       <ColorButton title="BROWN" color="brown" onPress={() => setBgColor("brown")} />
-        <ColorButton title="YELLOW" color="yellow" onPress={() => setBgColor("yellow")} />
-      <ColorButton title="RED" color="red" onPress={() => setBgColor("red")} />
-      <ColorButton title="BLACK" color="black" onPress={() => setBgColor("black")} />
+    <SafeAreaView style={styles.container}>
+      <View style={styles.row}>
+        {/* Hình vuông 1 */}
+        <View style={[styles.square, styles.squareOne]}>
+          <Text style={styles.text}>Square 1</Text>
+        </View>
 
-    </View>
+        {/* Hình vuông 2 */}
+        <View style={[styles.square, styles.squareTwo]}>
+          <Text style={styles.text}>Square 2</Text>
+        </View>
+
+        {/* Hình vuông 3 */}
+        <View style={[styles.square, styles.squareThree]}>
+          <Text style={styles.text}>Square 3</Text>
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    gap: 10,
-    padding: 20,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center', // Căn giữa toàn bộ cụm theo chiều dọc của màn hình
+  },
+  row: {
+    flexDirection: 'row', // Sắp xếp các phần tử con theo chiều ngang
+    justifyContent: 'space-evenly', // Chia đều khoảng cách giữa các hình vuông
+    alignItems: 'center', 
+    paddingHorizontal: 10,
+  },
+  square: {
+    width: 100,
+    height: 100,
+    justifyContent: 'center', // Căn giữa chữ (chiều dọc) bên trong hình vuông
+    alignItems: 'center',     // Căn giữa chữ (chiều ngang) bên trong hình vuông
+  },
+  squareOne: {
+    backgroundColor: '#7CD4F5', // Màu xanh lam nhạt
+  },
+  squareTwo: {
+    backgroundColor: '#4BC3B5', // Màu xanh ngọc
+  },
+  squareThree: {
+    backgroundColor: '#FB6376', // Màu hồng cam
+  },
+  text: {
+    fontSize: 14,
+    color: '#333333',
   },
 });
