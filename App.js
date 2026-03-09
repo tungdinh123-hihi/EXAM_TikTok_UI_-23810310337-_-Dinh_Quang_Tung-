@@ -1,58 +1,162 @@
-import React from 'react';
-import { SafeAreaView, View, Text, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  SafeAreaView,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard
+} from 'react-native';
 
-export default function App() {
+const LoginScreen = () => {
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
+
+  const formatPhoneNumber = (text) => {
+    const cleaned = text.replace(/\D/g, '');
+    
+    let formatted = cleaned;
+    if (cleaned.length > 3 && cleaned.length <= 6) {
+      formatted = `${cleaned.slice(0, 3)} ${cleaned.slice(3)}`;
+    } else if (cleaned.length > 6 && cleaned.length <= 8) {
+      formatted = `${cleaned.slice(0, 3)} ${cleaned.slice(3, 6)} ${cleaned.slice(6)}`;
+    } else if (cleaned.length > 8) {
+      formatted = `${cleaned.slice(0, 3)} ${cleaned.slice(3, 6)} ${cleaned.slice(6, 8)} ${cleaned.slice(8, 10)}`;
+    }
+    return formatted;
+  };
+
+  const handleChangeText = (text) => {
+    const formatted = formatPhoneNumber(text);
+    setPhoneNumber(formatted);
+
+    const rawNumber = text.replace(/\D/g, '');
+    
+    if (rawNumber.length === 0) {
+      setStatusMessage('');
+    } else if (rawNumber.length < 10) {
+      setStatusMessage('Đang nhập... (Cần đủ 10 số)');
+    } else if (rawNumber.length === 10) {
+      setStatusMessage('Số điện thoại hợp lệ');
+    } else {
+      setStatusMessage('Số điện thoại không được quá 10 số');
+    }
+  };
+
+  const isReady = phoneNumber.replace(/\D/g, '').length === 10;
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.row}>
-        {/* Hình vuông 1 */}
-        <View style={[styles.square, styles.squareOne]}>
-          <Text style={styles.text}>Square 1</Text>
-        </View>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <KeyboardAvoidingView 
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'} 
+          style={styles.inner}
+        >
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>Đăng nhập</Text>
+          </View>
 
-        {/* Hình vuông 2 */}
-        <View style={[styles.square, styles.squareTwo]}>
-          <Text style={styles.text}>Square 2</Text>
-        </View>
+          <View style={styles.content}>
+            <Text style={styles.title}>Nhập số điện thoại</Text>
+            <Text style={styles.description}>
+            </Text>
 
-        {/* Hình vuông 3 */}
-        <View style={[styles.square, styles.squareThree]}>
-          <Text style={styles.text}>Square 3</Text>
-        </View>
-      </View>
+            <TextInput
+              style={[styles.input, { borderBottomColor: isReady ? '#0033FF' : '#E8E8E8' }]}
+              placeholder="Nhập số điện thoại của bạn"
+              keyboardType="phone-pad"
+              value={phoneNumber} 
+              onChangeText={handleChangeText} 
+              autoFocus={true}
+              maxLength={13} 
+            />
+
+            {statusMessage !== '' && (
+              <Text style={[
+                styles.statusText, 
+                { color: isReady ? 'green' : '#FF9500' }
+              ]}>
+                {statusMessage}
+              </Text>
+            )}
+          </View>
+
+          <TouchableOpacity 
+            style={[styles.button, { backgroundColor: isReady ? '#0033FF' : '#E8E8E8' }]}
+            disabled={!isReady}
+            onPress={() => alert('Đang tiến hành đăng nhập...')}
+          >
+            <Text style={[styles.buttonText, { color: isReady ? '#fff' : '#999' }]}>
+              Tiếp tục
+            </Text>
+          </TouchableOpacity>
+        </KeyboardAvoidingView>
+      </TouchableWithoutFeedback>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center', // Căn giữa toàn bộ cụm theo chiều dọc của màn hình
+    backgroundColor: '#fff',
   },
-  row: {
-    flexDirection: 'row', // Sắp xếp các phần tử con theo chiều ngang
-    justifyContent: 'space-evenly', // Chia đều khoảng cách giữa các hình vuông
-    alignItems: 'center', 
-    paddingHorizontal: 10,
+  inner: {
+    flex: 1,
+    paddingHorizontal: 20,
   },
-  square: {
-    width: 100,
-    height: 100,
-    justifyContent: 'center', // Căn giữa chữ (chiều dọc) bên trong hình vuông
-    alignItems: 'center',     // Căn giữa chữ (chiều ngang) bên trong hình vuông
+  header: {
+    paddingVertical: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
   },
-  squareOne: {
-    backgroundColor: '#7CD4F5', // Màu xanh lam nhạt
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
   },
-  squareTwo: {
-    backgroundColor: '#4BC3B5', // Màu xanh ngọc
+  content: {
+    flex: 1,
+    marginTop: 40,
   },
-  squareThree: {
-    backgroundColor: '#FB6376', // Màu hồng cam
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 10,
   },
-  text: {
+  description: {
     fontSize: 14,
-    color: '#333333',
+    color: '#666',
+    lineHeight: 20,
+    marginBottom: 40,
+  },
+  input: {
+    fontSize: 20,
+    borderBottomWidth: 1,
+    paddingVertical: 10,
+    color: '#000',
+  },
+  statusText: {
+    marginTop: 10,
+    fontSize: 13,
+    fontStyle: 'italic',
+  },
+  button: {
+    height: 50,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
+
+export default LoginScreen;
