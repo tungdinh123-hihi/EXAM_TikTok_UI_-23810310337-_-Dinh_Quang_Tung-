@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import {
   StyleSheet, Text, View, TextInput, TouchableOpacity,
-  SafeAreaView, KeyboardAvoidingView, Platform,
-  TouchableWithoutFeedback, Keyboard
+  SafeAreaView, Platform
 } from 'react-native';
+import { useAuth } from './AuthContext'; 
 
 const SignInScreen = ({ navigation }) => { 
   const [phoneNumber, setPhoneNumber] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
-
+  const { login } = useAuth(); 
   const formatPhoneNumber = (text) => {
     const cleaned = text.replace(/\D/g, '');
     let formatted = cleaned;
@@ -23,9 +23,9 @@ const SignInScreen = ({ navigation }) => {
   };
 
   const handleChangeText = (text) => {
-    console.log("Dữ liệu nhận được:", text);
     const formatted = formatPhoneNumber(text);
-    setPhoneNumber(formatted || '');
+    setPhoneNumber(formatted); 
+
     const rawNumber = text.replace(/\D/g, '');
     if (rawNumber.length === 0) {
       setStatusMessage('');
@@ -33,8 +33,6 @@ const SignInScreen = ({ navigation }) => {
       setStatusMessage('Đang nhập... (Cần đủ 10 số)');
     } else if (rawNumber.length === 10) {
       setStatusMessage('Số điện thoại hợp lệ');
-    } else {
-      setStatusMessage('Số điện thoại không được quá 10 số');
     }
   };
 
@@ -42,35 +40,35 @@ const SignInScreen = ({ navigation }) => {
 
   const handleContinue = () => {
     if (isReady) {
-      navigation.navigate('Home', { phone: phoneNumber });
+      login(phoneNumber); 
+      navigation.navigate('Home');
     }
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.inner}>
-        
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Đăng nhập</Text>
         </View>
 
         <View style={styles.content}>
           <Text style={styles.title}>Nhập số điện thoại</Text>
-          <Text style={styles.description}>
-          </Text>
+        
 
           <TextInput
             style={[styles.input, { borderBottomColor: isReady ? '#0033FF' : '#E8E8E8', outlineStyle: 'none' }]}
             placeholder="Nhập số điện thoại của bạn"
+            keyboardType="numeric" 
             
-            keyboardType="phone-pad" 
+            value={phoneNumber} 
             
-          
-             autoFocus={true}
-
             onChangeText={handleChangeText} 
+            autoFocus={true}
             maxLength={13} 
+            autoComplete="off" 
           />
+
           {statusMessage !== '' && (
             <Text style={[styles.statusText, { color: isReady ? 'green' : '#FF9500' }]}>
               {statusMessage}
@@ -87,7 +85,6 @@ const SignInScreen = ({ navigation }) => {
             Tiếp tục
           </Text>
         </TouchableOpacity>
-        
       </View>
     </SafeAreaView>
   );
