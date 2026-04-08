@@ -16,9 +16,7 @@ const illustrationImg = require('./assets/illustration.png');
 
 const LocationScreen = ({ navigation }) => {
 
-  // Tạo một hàm riêng để xử lý điều hướng cho chắc chắn
   const handleLoginNavigation = () => {
-    // Tên 'Login' này phải khớp 100% với name="Login" trong App.js
     navigation.navigate('Login');
   };
 
@@ -67,7 +65,6 @@ const LocationScreen = ({ navigation }) => {
               </TouchableOpacity>
             </View>
 
-            {/* NÚT SUBMIT ĐÃ ĐƯỢC FIX ĐIỀU HƯỚNG */}
             <TouchableOpacity 
               style={styles.submitButton} 
               activeOpacity={0.8}
