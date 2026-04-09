@@ -1,7 +1,12 @@
-Họ và tên: Đinh Quang Tùng
-Msv: 23810310337
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
-![alt text](image-3.png)
-![alt text](image-4.png)
+- Thông tin sinh viên:
+Họ tên:Đinh Quang Tùng
+MSV:23810310337
+Lớp: D18CNPM5
+- Hướng dẫn chạy project
+ khi clone từ git về thì chạy:
+ npm install
+ npm start
+- Ảnh chụp màn hình:
+Home (Following)
+Home (For You)
+Comments
