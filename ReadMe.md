@@ -7,6 +7,6 @@ Lớp: D18CNPM5
  npm install
  npm start
 - Ảnh chụp màn hình:
-Home (Following)
-Home (For You)
-Comments
+Home (Following):![alt text](image-6.png)
+Home (For You):[text](6a7f0a97-b57f-4827-99a5-0566aa128737.jfif)
+Comments:![alt text](image-5.png)
